@@ -1,0 +1,5 @@
+{
+    "gitlab.duo.enabled": true,
+    "gitlab.showIssueStateAndLabels": true,
+    "gitlab.duo.codeSuggestions.enabled": true
+}
