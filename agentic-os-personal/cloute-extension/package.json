@@ -1,0 +1,33 @@
+{
+  "name": "cloute-extension",
+  "displayName": "Cloute Local AI",
+  "description": "VS Code extension that calls a local OpenAI-compatible AI endpoint",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "clouteExtension.ping",
+        "title": "Cloute: Ping Local AI"
+      },
+      {
+        "command": "clouteExtension.chat",
+        "title": "Cloute: Chat with Local AI"
+      }
+    ],
+    "configuration": {
+      "title": "Cloute Local AI",
+      "properties": {
+        "cloute.baseUrl": {
+          "type": "string",
+          "default": "http://localhost:8080",
+          "description": "Base URL for your local OpenAI-compatible AI server"
+        }
+      }
+    }
+  }
+}

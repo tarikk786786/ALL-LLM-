@@ -1,0 +1,53 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openrouter/openai/gpt-4o-mini",
+  "small_model": "openrouter/openai/gpt-4o-mini",
+  "enabled_providers": ["openrouter", "universal-gateway"],
+  "compaction": {
+    "auto": false
+  },
+  "mcp": {
+    "servers": {
+      "prompts.chat": {
+        "type": "http",
+        "url": "https://prompts.chat/api/mcp"
+      }
+    }
+  },
+  "provider": {
+    "openrouter": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OpenRouter",
+      "options": {
+        "baseURL": "https://openrouter.ai/api/v1",
+        "apiKey": "$UNIVERSAL_KEY"
+      },
+      "models": {
+        "openai/gpt-4o-mini": { "name": "GPT-4o Mini" },
+        "openai/gpt-4o": { "name": "GPT-4o" },
+        "anthropic/claude-sonnet-4": { "name": "Claude Sonnet 4" },
+        "google/gemini-2.0-flash-001": { "name": "Gemini 2.0 Flash" },
+        "meta-llama/llama-3.3-70b-instruct": { "name": "Llama 3.3 70B" },
+        "deepseek/deepseek-r1": { "name": "DeepSeek R1" }
+      }
+    },
+    "universal-gateway": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Universal AI Gateway (free providers)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "$UNIVERSAL_KEY"
+      },
+      "models": {
+        "groq/llama-3.3-70b-versatile": { "name": "Groq: Llama 3.3 70B (free)" },
+        "groq/llama-3.1-8b-instant": { "name": "Groq: Llama 3.1 8B (free, fast)" },
+        "groq/mixtral-8x7b-32768": { "name": "Groq: Mixtral 8x7B (free)" },
+        "github/gpt-4o-mini": { "name": "GitHub: GPT-4o Mini (free)" },
+        "github/gpt-4o": { "name": "GitHub: GPT-4o (free)" },
+        "github/Meta-Llama-3.1-70B-Instruct": { "name": "GitHub: Llama 3.1 70B (free)" },
+        "github/Mistral-large-2407": { "name": "GitHub: Mistral Large (free)" },
+        "huggingface/mistralai/Mistral-7B-Instruct-v0.3": { "name": "HF: Mistral 7B (free)" }
+      }
+    }
+  }
+}

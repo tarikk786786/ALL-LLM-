@@ -1,0 +1,7 @@
+{
+  "agent": {
+    "api_url": "https://openrouter.ai/api/v1/chat/completions",
+    "api_key": "$UNIVERSAL_KEY",
+    "model": "openai/gpt-4o-mini"
+  }
+}
