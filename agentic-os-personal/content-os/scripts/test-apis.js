@@ -3,7 +3,7 @@
 import { config, serviceStatus } from "../server/config.js";
 
 const ZERNIO = "https://zernio.com/api/v1";
-const OPENROUTER = "https://openrouter.ai/api/v1";
+const OPENROUTER = config.openrouterBaseUrl || "http://127.0.0.1:8080/v1";
 const FIRECRAWL = "https://api.firecrawl.dev/v2";
 
 const pass = (m) => console.log(`  \x1b[32m✓\x1b[0m ${m}`);
@@ -32,10 +32,13 @@ async function testFirecrawl() {
 
 async function testOpenRouter() {
   console.log("\nOpenRouter");
-  if (!config.openrouterApiKey) return fail("OPENROUTER_API_KEY not set");
+  // Bypass key check if we are using the proxy (which handles its own keys)
+  if (!config.openrouterApiKey && (!config.openrouterBaseUrl || config.openrouterBaseUrl.includes("openrouter.ai"))) {
+    return fail("OPENROUTER_API_KEY not set");
+  }
   try {
     const res = await fetch(`${OPENROUTER}/models?output_modalities=image`, {
-      headers: { Authorization: `Bearer ${config.openrouterApiKey}` },
+      headers: { Authorization: `Bearer ${config.openrouterApiKey || 'dummy'}` },
     });
     const json = await res.json().catch(() => ({}));
     if (res.ok) pass(`models ok (${json.data?.length ?? 0} image-capable models)`);
@@ -44,7 +47,7 @@ async function testOpenRouter() {
     // Tiny chat to confirm the key can actually complete.
     const chat = await fetch(`${OPENROUTER}/chat/completions`, {
       method: "POST",
-      headers: { Authorization: `Bearer ${config.openrouterApiKey}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${config.openrouterApiKey || 'dummy'}`, "Content-Type": "application/json" },
       body: JSON.stringify({ model: config.defaults.textModel, messages: [{ role: "user", content: "Reply with the single word: ok" }], max_tokens: 5 }),
     });
     const cjson = await chat.json().catch(() => ({}));

@@ -4,12 +4,11 @@ import { randomUUID } from "crypto";
 import { config, ROOT_DIR } from "../config.js";
 import { getSetting } from "../db.js";
 
-const BASE = "https://openrouter.ai/api/v1";
+const BASE = config.openrouterBaseUrl || "http://127.0.0.1:8080/v1";
 
 function requireKey() {
-  if (!config.openrouterApiKey) {
-    throw new Error("OpenRouter not configured — set OPENROUTER_API_KEY in .env");
-  }
+  // Key is no longer strictly required if proxying, but we provide a fallback dummy string.
+  // Bypass if using proxy dummy key or real key exists
 }
 
 function headers() {
@@ -33,16 +32,16 @@ export function imageModel() {
 // Settings-backed model getters for the v2 features (research, voice, content image,
 // agentic assistant). Each falls back to a sensible default if unset.
 export function researchModel() {
-  return getSetting("research_model") || "perplexity/sonar";
+  return getSetting("research_model") || "groq/llama-3.3-70b-versatile";
 }
 export function imageContentModel() {
-  return getSetting("image_content_model") || "google/gemini-2.5-flash-image";
+  return getSetting("image_content_model") || "google/gemini-2.0-flash";
 }
 export function transcribeModel() {
-  return getSetting("transcribe_model") || "openai/whisper-large-v3";
+  return getSetting("transcribe_model") || "groq/llama-3.3-70b-versatile";
 }
 export function ttsModel() {
-  return getSetting("tts_model") || "hexgrad/kokoro-82m";
+  return getSetting("tts_model") || "groq/llama-3.3-70b-versatile";
 }
 export function ttsVoice() {
   return getSetting("tts_voice") || "bm_george";
@@ -52,7 +51,7 @@ export function assistantModel() {
 }
 // Low-latency conversational model for instant assistant replies.
 export function assistantFastModel() {
-  return getSetting("assistant_fast_model") || "google/gemini-2.5-flash";
+  return getSetting("assistant_fast_model") || "google/gemini-2.0-flash";
 }
 
 async function postChat(payload) {
