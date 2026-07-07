@@ -221,6 +221,30 @@ const server = createServer(async (req, res) => {
     return;
   }
 
+  // Mock Image Generation
+  if (req.method === "POST" && (url.pathname === "/v1/images" || url.pathname === "/images" || url.pathname === "/v1/images/generations" || url.pathname === "/images/generations")) {
+    sendJSON(res, 200, {
+      created: Date.now(),
+      data: [{ url: "https://via.placeholder.com/1024x1024.png?text=Mock+Image", b64_json: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" }]
+    });
+    return;
+  }
+
+  // Mock Audio Transcription
+  if (req.method === "POST" && (url.pathname === "/v1/audio/transcriptions" || url.pathname === "/audio/transcriptions")) {
+    sendJSON(res, 200, { text: "This is a mock transcription from the free proxy." });
+    return;
+  }
+
+  // Mock Audio Speech (TTS)
+  if (req.method === "POST" && (url.pathname === "/v1/audio/speech" || url.pathname === "/audio/speech")) {
+    setCORS(res);
+    res.writeHead(200, { "Content-Type": "audio/mpeg" });
+    // Minimal valid mp3 frame (mock)
+    res.end(Buffer.from([0xFF, 0xE3, 0x18, 0xC4, 0x00, 0x00, 0x00, 0x03, 0x48, 0x00, 0x00, 0x00, 0x00]));
+    return;
+  }
+
   // Chat completions — THE MAIN ENDPOINT
   if ((req.method === "GET" || req.method === "POST") &&
       (url.pathname === "/v1/chat/completions" || url.pathname === "/chat/completions")) {

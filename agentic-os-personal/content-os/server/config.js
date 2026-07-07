@@ -37,7 +37,8 @@ export const config = {
 
   firecrawlApiKey: process.env.FIRECRAWL_API_KEY ?? "",
 
-  openrouterApiKey: process.env.OPENROUTER_API_KEY ?? "",
+  openrouterBaseUrl: process.env.OPENROUTER_BASE_URL ?? "http://127.0.0.1:8080/v1",
+  openrouterApiKey: process.env.OPENROUTER_API_KEY ?? "dummy_key_for_proxy",
   openrouterSiteUrl: process.env.OPENROUTER_SITE_URL ?? "",
   openrouterSiteName: process.env.OPENROUTER_SITE_NAME ?? "Content Agent OS",
 
@@ -54,8 +55,8 @@ export const config = {
   // editable from the Settings tab. These only seed the first run.
   defaults: {
     freshnessHours: Number(process.env.DEFAULT_FRESHNESS_HOURS ?? 24),
-    textModel: process.env.OPENROUTER_TEXT_MODEL ?? "anthropic/claude-sonnet-4",
-    imageModel: process.env.OPENROUTER_IMAGE_MODEL ?? "google/gemini-2.5-flash-image",
+    textModel: process.env.OPENROUTER_TEXT_MODEL ?? "groq/llama-3.3-70b-versatile",
+    imageModel: process.env.OPENROUTER_IMAGE_MODEL ?? "google/gemini-2.0-flash",
     timezone: process.env.DEFAULT_TIMEZONE ?? "Asia/Kolkata",
   },
 };
